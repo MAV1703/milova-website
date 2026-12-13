@@ -16,10 +16,10 @@ $logout = function (Logout $logout) {
         <div class="flex gap-1 lg:gap-3 items-center shrink-0">
             <span style="color: #9f7e51; text-shadow: 0 0 2px rgba(212, 175, 55, 0.8), 0 0 6px rgba(212, 175, 55, 0.6), 0 0 15px rgba(212, 175, 55, 0.3);" class="text-lg sm:text-2xl lg:text-2xl xl:text-4xl mr-1">&lt;/&gt;</span>
             <a href="{{ route('main') }}" class="min-w-0">
-                <p class="text-[#2c3448] text-[11px] sm:text-sm lg:text-xl xl:text-3xl font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] tracking-wide leading-tight whitespace-nowrap">
+                <p class="text-[#2c3448] text-[11px] sm:text-sm lg:text-xl xl:text-3xl font-bold tracking-wide leading-tight whitespace-nowrap">
                     Анастасия Милова
                 </p>
-                <p class="text-[#2c3448] text-[8px] sm:text-[10px] lg:text-sm xl:text-xl font-semibold drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] leading-tight whitespace-nowrap">
+                <p class="text-[#2c3448] text-[8px] sm:text-[10px] lg:text-sm xl:text-xl font-semibold leading-tight whitespace-nowrap">
                     Сайты под ключ
                 </p>
             </a>
