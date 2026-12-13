@@ -342,7 +342,7 @@
 
                         <div class="flex w-full max-w-[1120px] flex-col lg:flex-row items-center lg:items-stretch justify-center gap-2 lg:gap-3">
                             @foreach (array_slice($stageSteps, 0, 4) as $step)
-                                <div class="relative w-full lg:flex-1 rounded-2xl border border-white/70 bg-white/85 px-3 pb-3 pt-7 shadow-lg backdrop-blur-md flex flex-row items-center gap-3 text-left lg:flex-col lg:items-center lg:px-4 lg:pb-5 lg:pt-10 lg:text-center">
+                                <div class="relative w-full lg:flex-1 rounded-2xl border border-white/70 bg-white/85 px-3 pb-3 pt-6 shadow-lg backdrop-blur-md flex flex-row items-center gap-3 text-left lg:flex-col lg:items-center lg:px-4 lg:pb-5 lg:pt-10 lg:text-center">
                                     <div class="absolute left-1/2 top-0 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#d18f2d] text-xs font-extrabold text-white shadow-md lg:h-10 lg:w-10 lg:text-base">{{ $step['number'] }}</div>
                                     <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d18f2d]/10 text-[#d18f2d] lg:h-14 lg:w-14">
                                         @switch($step['icon'])
@@ -363,7 +363,7 @@
                                     <p class="text-xs font-semibold leading-snug text-slate-700 lg:text-sm">{{ $step['title'] }}</p>
                                 </div>
                                 @if (! $loop->last)
-                                    <div class="flex shrink-0 items-center justify-center self-center rotate-90 text-[#d18f2d] lg:rotate-0" aria-hidden="true">
+                                    <div class="mb-4 flex shrink-0 items-center justify-center self-center rotate-90 text-[#d18f2d] lg:mb-0 lg:rotate-0" aria-hidden="true">
                                         <svg class="h-5 w-5 lg:h-6 lg:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                     </div>
                                 @endif
@@ -376,7 +376,7 @@
 
                         <div class="flex w-full max-w-[900px] flex-col lg:flex-row items-center lg:items-stretch justify-center gap-2 lg:gap-4">
                             @foreach (array_slice($stageSteps, 4) as $step)
-                                <div class="relative w-full lg:flex-1 rounded-2xl border border-white/70 bg-white/85 px-3 pb-3 pt-7 shadow-lg backdrop-blur-md flex flex-row items-center gap-3 text-left lg:flex-col lg:items-center lg:px-5 lg:pb-6 lg:pt-10 lg:text-center">
+                                <div class="relative w-full lg:flex-1 rounded-2xl border border-white/70 bg-white/85 px-3 pb-3 pt-6 shadow-lg backdrop-blur-md flex flex-row items-center gap-3 text-left lg:flex-col lg:items-center lg:px-5 lg:pb-6 lg:pt-10 lg:text-center">
                                     <div class="absolute left-1/2 top-0 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#d18f2d] text-xs font-extrabold text-white shadow-md lg:h-10 lg:w-10 lg:text-base">{{ $step['number'] }}</div>
                                     <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d18f2d]/10 text-[#d18f2d] lg:h-16 lg:w-16">
                                         @switch($step['icon'])
@@ -394,7 +394,7 @@
                                     <p class="text-xs font-semibold leading-snug text-slate-700 lg:text-sm">{{ $step['title'] }}</p>
                                 </div>
                                 @if (! $loop->last)
-                                    <div class="flex shrink-0 items-center justify-center self-center rotate-90 text-[#d18f2d] lg:rotate-0" aria-hidden="true">
+                                    <div class="mb-4 flex shrink-0 items-center justify-center self-center rotate-90 text-[#d18f2d] lg:mb-0 lg:rotate-0" aria-hidden="true">
                                         <svg class="h-5 w-5 lg:h-6 lg:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                     </div>
                                 @endif
