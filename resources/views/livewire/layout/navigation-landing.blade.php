@@ -9,7 +9,7 @@ $logout = function (Logout $logout) {
 
 ?>
 
-<nav class="absolute top-0 left-0 right-0 z-50 bg-white/20">
+<nav class="absolute top-0 left-0 right-0 z-[60] bg-white/20">
     <div class="flex justify-between items-center px-2 sm:px-4 lg:px-8 xl:px-12 py-2 lg:py-4 xl:py-6 gap-1 sm:gap-2">
 
         {{-- Логотип --}}

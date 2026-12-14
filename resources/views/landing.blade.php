@@ -1,5 +1,4 @@
-<div>
-    <x-landing-layout>
+<x-landing-layout>
         <x-slot:title>{{ $title }}</x-slot>
 
         <div id="main-container" class="relative w-full h-screen overflow-hidden">
@@ -423,8 +422,7 @@
             </div>
 
         </div>
-    </x-landing-layout>
-</div>
+</x-landing-layout>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
