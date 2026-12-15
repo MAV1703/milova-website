@@ -476,7 +476,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!birdPreloadPromise) {
             birdPreloadPromise = Promise.all(birdFrames.map(src => new Promise(resolve => {
                 const img = new Image();
-                img.onload = img.onerror = resolve;
+                img.onload = () => { (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).finally(resolve); };
+                img.onerror = resolve;
                 img.src = src;
             })));
         }
@@ -502,8 +503,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const totalFrames = birdFrames.length;
         const targetIndex = Math.min(Math.floor(birdProgress * totalFrames), totalFrames - 1);
         if (targetIndex !== currentFrameIndex && targetIndex >= 0) {
-            if (isLayerAActive) { birdB.src = birdFrames[targetIndex]; birdB.style.opacity = '1'; birdA.style.opacity = '0'; }
-            else { birdA.src = birdFrames[targetIndex]; birdA.style.opacity = '1'; birdB.style.opacity = '0'; }
+            const nextIndex = Math.min(targetIndex + 1, totalFrames - 1);
+            const showLayer = isLayerAActive ? birdB : birdA;
+            const hideLayer = isLayerAActive ? birdA : birdB;
+            if (Number(showLayer.dataset.frameIndex) !== targetIndex) {
+                showLayer.dataset.frameIndex = targetIndex;
+                showLayer.src = birdFrames[targetIndex];
+            }
+            showLayer.style.opacity = '1'; hideLayer.style.opacity = '0';
+            hideLayer.dataset.frameIndex = nextIndex;
+            hideLayer.src = birdFrames[nextIndex];
             isLayerAActive = !isLayerAActive; currentFrameIndex = targetIndex;
         }
         birdRafId = requestAnimationFrame(flyBird);
@@ -517,7 +526,10 @@ document.addEventListener('DOMContentLoaded', () => {
             isBirdFlying = true;
             birdProgress = 0;
             currentFrameIndex = 0;
-            birdA.src = birdFrames[0]; birdB.src = birdFrames[0];
+            birdA.dataset.frameIndex = 0;
+            birdA.src = birdFrames[0];
+            birdB.dataset.frameIndex = Math.min(1, birdFrames.length - 1);
+            birdB.src = birdFrames[birdB.dataset.frameIndex];
             birdA.style.opacity = '1'; birdB.style.opacity = '0'; isLayerAActive = true;
             flyBird();
         };
