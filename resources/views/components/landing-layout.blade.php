@@ -26,15 +26,10 @@
 
     <link rel="icon" href="{{ asset('images/fav1.jpeg') }}" type="image/jpeg">
     <link rel="preload" as="image" href="{{ asset('images/landingbg.jpeg') }}" fetchpriority="high">
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="preconnect" href="https://bunny.net">
-    <link href="https://bunny.net" rel="stylesheet">
-    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <!-- Scripts -->
-    <script src="https://jsdelivr.net"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- Yandex.Metrika counter -->
@@ -60,6 +55,5 @@
                 {{ $slot }}
             </main>
         </div>
-		<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>
