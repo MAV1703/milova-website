@@ -65,22 +65,25 @@ class NewOrderForm extends Component
             $admin = User::where('status', 'admin')->first();
             $conversation = Conversation::create(['type' => 'private']);
 
-            DB::table('chat_participants')->insert([
-                [
-                    'conversation_id' => $conversation->id,
-                    'participantable_id' => auth()->id(),
-                    'participantable_type' => 'App\Models\User',
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ],
-                [
+            $participants = [[
+                'conversation_id' => $conversation->id,
+                'participantable_id' => auth()->id(),
+                'participantable_type' => 'App\Models\User',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]];
+
+            if ($admin && $admin->id !== auth()->id()) {
+                $participants[] = [
                     'conversation_id' => $conversation->id,
                     'participantable_id' => $admin->id,
                     'participantable_type' => 'App\Models\User',
                     'created_at' => now(),
                     'updated_at' => now(),
-                ],
-            ]);
+                ];
+            }
+
+            DB::table('chat_participants')->insert($participants);
 
             $order->conversation_id = $conversation->id;
         }

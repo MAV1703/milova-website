@@ -29,7 +29,8 @@ class OrderController extends Controller
         $chatingOrder = Order::create(['user_id' => $someone->id, 'status_id' => 1]);
         $admin = User::where('status', 'admin')->first();
         $conversation = Conversation::create(['type' => 'private']);
-        DB::table('chat_participants')->insert([
+
+        $participants = [
             [
                 'conversation_id' => $conversation->id,
                 'participantable_id' => $someone->id,
@@ -37,14 +38,19 @@ class OrderController extends Controller
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
-            [
+        ];
+
+        if ($admin && $admin->id !== $someone->id) {
+            $participants[] = [
                 'conversation_id' => $conversation->id,
                 'participantable_id' => $admin->id,
                 'participantable_type' => 'App\Models\User',
                 'created_at' => now(),
                 'updated_at' => now(),
-            ],
-        ]);
+            ];
+        }
+
+        DB::table('chat_participants')->insert($participants);
         $chatingOrder->conversation_id = $conversation->id;
         $chatingOrder->save();
 
@@ -75,7 +81,7 @@ class OrderController extends Controller
                         $admin = User::where('status', 'admin')->first();
                         $conversation = Conversation::create(['type' => 'private']);
 
-                        DB::table('chat_participants')->insert([
+                        $participants = [
                             [
                                 'conversation_id' => $conversation->id,
                                 'participantable_id' => auth()->id(),
@@ -83,14 +89,19 @@ class OrderController extends Controller
                                 'created_at' => now(),
                                 'updated_at' => now(),
                             ],
-                            [
+                        ];
+
+                        if ($admin && $admin->id !== auth()->id()) {
+                            $participants[] = [
                                 'conversation_id' => $conversation->id,
                                 'participantable_id' => $admin->id,
                                 'participantable_type' => 'App\Models\User',
                                 'created_at' => now(),
                                 'updated_at' => now(),
-                            ],
-                        ]);
+                            ];
+                        }
+
+                        DB::table('chat_participants')->insert($participants);
 
                         $draft->conversation_id = $conversation->id;
                         $draft->save();

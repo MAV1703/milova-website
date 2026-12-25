@@ -401,15 +401,19 @@
                         </div>
                     </div>
 
-                    <div id="slide-contacts" class="absolute inset-0 pt-20 lg:pt-28 pb-10 flex flex-col items-center justify-center px-6 transition-all duration-700 opacity-0 translate-y-10 pointer-events-none">
-                        <h3 class="text-3xl lg:text-6xl font-extrabold text-[#0f2a55] mb-4 lg:mb-8 text-center drop-shadow-sm">Готовы обсудить проект?</h3>
-                        <p class="text-sm lg:text-lg text-slate-700 mb-6 lg:mb-10 text-center max-w-lg font-medium">Напишите мне в удобный мессенджер, и мы обсудим вашу задачу. Отвечу на все вопросы и предложу лучшее решение.</p>
+                    <div id="slide-contacts" class="absolute inset-0 pt-14 lg:pt-24 pb-4 flex flex-col items-center justify-center px-4 lg:px-6 overflow-y-auto transition-all duration-700 opacity-0 translate-y-10 pointer-events-none">
+                        <h3 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f2a55] mb-3 lg:mb-8 text-center drop-shadow-sm">Готовы обсудить проект?</h3>
+                        <p class="text-xs sm:text-sm lg:text-lg text-slate-700 mb-4 lg:mb-10 text-center max-w-lg font-medium">Оставьте заявку на консультацию, и я перезвоню в ближайшее время.</p>
+
+                        <livewire:callback-form />
+
+                        <p class="text-[11px] sm:text-sm lg:text-base text-slate-700 mt-6 lg:mt-12 mb-4 lg:mb-8 text-center max-w-md font-medium">или напишите мне в удобный мессенджер. Отвечу на все вопросы и предложу лучшее решение</p>
                         <a href="https://vk.ru/club242088678" target="_blank"
-                           class="inline-flex items-center gap-2 px-6 py-3 lg:px-10 lg:py-4 rounded-full bg-gradient-to-r from-[#e5bb73] to-[#d18f2d] hover:from-[#f6ebca] hover:to-[#b08951] text-[#0f2a55] font-bold text-sm lg:text-lg shadow-[0_0_30px_rgba(229,187,115,0.5)] hover:shadow-[0_0_40px_rgba(229,187,115,0.8)] hover:scale-105 transition-all duration-300 mb-6 lg:mb-10">
+                           class="inline-flex items-center gap-2 px-5 py-2.5 lg:px-8 lg:py-4 rounded-full bg-gradient-to-r from-[#e5bb73] to-[#d18f2d] hover:from-[#f6ebca] hover:to-[#b08951] text-[#0f2a55] font-bold text-xs lg:text-lg shadow-[0_0_30px_rgba(229,187,115,0.5)] hover:shadow-[0_0_40px_rgba(229,187,115,0.8)] hover:scale-105 transition-all duration-300 mb-6 lg:mb-10">
                             Написать в ВК
                             <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </a>
-                        <div class="flex items-center gap-6 lg:gap-8">
+                        <div class="flex items-center gap-6 lg:gap-10">
                             <a href="https://t.me/Jenny_Doe" target="_blank" title="Telegram" class="transition-transform duration-200 hover:scale-125">
                                 <img src="{{ asset('images/networks/telegram.png') }}" class="w-8 h-8 lg:w-10 lg:h-10 opacity-80 hover:opacity-100 drop-shadow-md" alt="Telegram">
                             </a>
@@ -541,6 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentState = 0;
     let isAnimating = false;
+    let instantNav = false;
     let currentProject = 0;
 
     const lockFor = (ms) => {
@@ -549,7 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const scrollDown = () => {
-        if (isAnimating) return;
+        if (isAnimating && !instantNav) return;
 
         if (currentState === 0) {
             isAnimating = true;
@@ -650,7 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const scrollUp = () => {
-        if (isAnimating) return;
+        if (isAnimating && !instantNav) return;
 
         if (currentState === 10) {
             isAnimating = true;
@@ -741,6 +746,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const jumpToState = (target) => {
+        if (target === currentState || instantNav) return;
+        instantNav = true;
+        const mc = document.getElementById('main-container');
+        mc.classList.add('nav-jump');
+        const step = () => {
+            if (currentState < target) scrollDown();
+            else if (currentState > target) scrollUp();
+            if (currentState === target) {
+                setTimeout(() => {
+                    instantNav = false;
+                    mc.classList.remove('nav-jump');
+                }, 750);
+                return;
+            }
+            setTimeout(step, 60);
+        };
+        step();
+    };
+
+    const navTargets = { advantages: 1, ocean: 4, portfolio: 7, stages: 8 };
+    document.querySelectorAll('.nav-link[data-target]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = navTargets[link.dataset.target];
+            if (target !== undefined) jumpToState(target);
+        });
+    });
+
     window.addEventListener('wheel', (e) => {
         if (window.innerWidth >= 1024) {
             if (e.deltaY > 0) scrollDown();
@@ -812,6 +846,21 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     });
 
+    window.maskPhoneInput = (el) => {
+        if (el.value === '') {
+            return;
+        }
+        let d = el.value.replace(/\D/g, '');
+        if (d.startsWith('8')) d = '7' + d.slice(1);
+        if (d.startsWith('7')) d = d.slice(1);
+        d = d.slice(0, 10);
+        const pad = (s, n) => s + '_'.repeat(Math.max(0, n - s.length));
+        el.value = '+7(' + pad(d.slice(0, 3), 3) + ')' + pad(d.slice(3, 6), 3) + '-' + pad(d.slice(6, 8), 2) + '-' + pad(d.slice(8, 10), 2);
+        const n = d.length;
+        const caret = n === 0 ? 3 : n <= 3 ? 3 + n : n <= 6 ? 7 + (n - 3) : n <= 8 ? 11 + (n - 6) : 14 + (n - 8);
+        try { el.setSelectionRange(caret, caret); } catch (e) {}
+    };
+
     let lastTime = 0;
     const throttleDelay = 30;
     document.addEventListener('mousemove', (e) => {
@@ -830,6 +879,9 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <style>
+    #main-container.nav-jump * {
+        transition: none !important;
+    }
     .cursor-bubble {
         position: fixed; pointer-events: none; border-radius: 50%;
         background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(212, 175, 55, 0.4) 60%, rgba(212, 175, 55, 0) 100%);
